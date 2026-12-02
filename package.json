@@ -2,7 +2,7 @@
   "license": "ISC",
   "type": "module",
   "name": "bugworks",
-  "description": "A Slack agent that schedules its own GitHub issue triage, reproduces each issue in a fresh exe.dev VM, and opens verified fix PRs after approval.",
+  "description": "A Slack agent that schedules its own GitHub issue triage, reproduces each issue in a fresh exe VM, and opens verified fix PRs after approval.",
   "scripts": {
     "dev": "trigger dev",
     "format": "prettier --write .",

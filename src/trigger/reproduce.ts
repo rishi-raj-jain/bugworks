@@ -7,7 +7,7 @@ import { requireEnv } from '../lib/env'
 import { agentModel } from '../lib/model'
 
 /**
- * Every reproduction gets its own exe.dev VM. The Personal plan shares 2 vCPU
+ * Every reproduction gets its own exe VM. The Personal plan shares 2 vCPU
  * across all VMs, so at most two reproductions run at the same time.
  */
 export const vmQueue = queue({ name: 'exe-dev-vms', concurrencyLimit: 2 })

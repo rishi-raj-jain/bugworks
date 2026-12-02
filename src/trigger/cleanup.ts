@@ -8,7 +8,7 @@ const MAX_VM_AGE_MINUTES = 20
 /**
  * Each reproduction deletes its VM when it finishes. A run that is cancelled,
  * crashes or hits maxDuration can skip that, so this sweeps up what is left.
- * The exe.dev token only sees VMs tagged issue-bot, so nothing else is touched.
+ * The exe token only sees VMs tagged issue-bot, so nothing else is touched.
  */
 export const cleanUpVms = schedules.task({
   id: 'clean-up-vms',

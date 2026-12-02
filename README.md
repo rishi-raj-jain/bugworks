@@ -18,7 +18,7 @@ await reportInSlackThread(results) // with an "Open PRs" button for verified fix
 ### How it works
 
 1. You @mention Bugworks in Slack: "check acme/api every weekday at 9am". It creates its own [Trigger.dev schedule](https://trigger.dev/docs/tasks/scheduled) and remembers which thread asked.
-2. When the schedule fires, Bugworks picks the new issues and starts one run per issue, each in its own [exe.dev VM](https://exe.dev/docs/what-is-exe).
+2. When the schedule fires, Bugworks picks the new issues and starts one run per issue, each in its own [exe VM](https://exe.dev/docs/what-is-exe).
 3. In the VM it clones the repo, installs dependencies, and lets the model write a failing test and try a fix. The task then checks that the test fails on the original code and that the whole suite passes with the fix.
 4. Each issue gets a triage note (what it found, where it happens, how to fix it) and a `repro:` label.
 5. Bugworks posts a report in the same Slack thread, and clicking **Open PRs** opens one PR per verified fix.
@@ -39,7 +39,7 @@ Asking for status in a thread shows only the runs that thread started, so a fres
 
 - Node.js 20 or later
 - A [Trigger.dev](https://cloud.trigger.dev) account and project (the [quick start](https://trigger.dev/docs/quick-start) walks through creating one)
-- An [exe.dev](https://exe.dev/docs/what-is-exe) account with a plan (the [Personal plan](https://exe.dev/docs/billing/personal) is enough)
+- An [exe](https://exe.dev/docs/what-is-exe) account with a plan (the [Personal plan](https://exe.dev/docs/billing/personal) is enough)
 - A Slack workspace where you can install apps
 - A GitHub repo to triage, or the [tidewater-fulfillment](https://github.com/rishi-raj-jain/tidewater-fulfillment) demo repo, which has planted bugs and 25 issues to try it on
 - An OpenAI-compatible model endpoint (I used the [Neon AI Gateway](https://neon.com/docs/ai-gateway/overview) with `claude-haiku-5-5`)
@@ -65,7 +65,7 @@ Model calls go through the Neon AI Gateway's OpenAI-compatible endpoint, so you 
 
 ## Step 1 - the sandbox VMs
 
-[exe.dev](https://exe.dev/docs/what-is-exe) gives you Linux VMs that boot in a few seconds and can be driven over an [HTTPS API](https://exe.dev/docs/https-api), which the [TypeScript SDK](https://github.com/boldsoftware/exe-sdk-js) wraps. Each issue gets a fresh VM, so reproductions can't affect each other, and the code they run is kept away from your secrets.
+[exe](https://exe.dev/docs/what-is-exe) gives you Linux VMs that boot in a few seconds and can be driven over an [HTTPS API](https://exe.dev/docs/https-api), which the [TypeScript SDK](https://github.com/boldsoftware/exe-sdk-js) wraps. Each issue gets a fresh VM, so reproductions can't affect each other, and the code they run is kept away from your secrets.
 
 Add an SSH key to your account on the [security page](https://exe.dev/user/security), then create an API token that can only manage VMs with one tag:
 
